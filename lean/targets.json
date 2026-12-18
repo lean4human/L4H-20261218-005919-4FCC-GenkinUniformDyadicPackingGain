@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0b9632d2c3daaa75cc4818185213dce80db17619a79e84b38abaad81e083b7a6",
-      "source": {
-        "revision": "d2d08b128d4ad7fc9f7c2bfa12f888c8d4f47c17",
-        "path": "README.md",
-        "sha256": "d5b0581263ebfcc1c0b408c78ed599f616e9d462e23ddc6702ede4243b1167f1",
-        "authors": [
-          "Vadim Genkin"
-        ],
-        "locator": "arXiv:2612.19109v1, Section 9, printed p. 10, last sentence of the paragraph after Conjecture 24. Section 6, printed p. 5, defines the dyadic difference set and states the packing condition in Lemma 13. The underlying lattice and difference set are defined in Section 2, printed p. 3.",
-        "prior_credit": "Vadim Genkin posed the uniform packing gain question. The Trureturing development GenkinDyadicPackingAsymptotic disproves it and proves a strict eventual upper bound uniform over all feasible packings for each proposed gain."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let\n$$\nA_{n-1}=\\left\\{x\\in\\mathbb{Z}^n\\;\\middle|\\;\\sum_{i=0}^{n-1}x_i=0\\right\\},\n\\qquad\n\\mathcal{D}_n=\\left\\{z\\in A_{n-1}\\;\\middle|\\;(\\forall i,\\ z_i\\ge -1)\\ \\lor\\ (\\forall i,\\ z_i\\le 1)\\right\\}.\n$$\nSet $\\mathcal{D}_n^{(2)}=\\bigcup_{j=0}^{\\infty}2^j\\mathcal{D}_n$. A packing is a set $P\\subseteq A_{n-1}$ such that $P-P\\subseteq\\mathcal{D}_n^{(2)}$, where $P-P=\\{x-y:x,y\\in P\\}$. Let $M_n$ be the largest cardinality of such a packing.\n\nDoes there exist a real constant $\\varepsilon>0$ such that $M_n\\ge (1+\\varepsilon)2^{n-1}$ for every integer $n\\ge 1$? Equivalently, can one choose a single $\\varepsilon>0$ so that for each $n\\ge 1$ there is a packing $P$ in that dimension with $|P|\\ge (1+\\varepsilon)2^{n-1}$?\n\nThe cited Lean development shows that every such packing is finite, with $|P|\\le 2^{n-1}+225n^8(9999/5000)^n$. Since the empty set is a packing, the bounded set of attainable cardinalities has a maximum. The development gives the stronger eventual upper bound\n$$\n\\forall\\varepsilon\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{N}_{\\ge 1}\\ \\forall n\\ge N,\\qquad M_n<(1+\\varepsilon)2^{n-1}.\n$$\nFor each $\\varepsilon$, the same $N$ works for every packing. Genkin's neighboring question asks for a lower bound on the order of groups with few elements of order two that carry unique multiset sums families. That group-order question remains separate from the packing disproof.",
@@ -35,7 +23,43 @@
           "title": "Genkin 的零和二进膨胀装填统一增益问题",
           "value": "形式化明确了量词顺序。同一个增益必须适用于所有正维数，而装填可以随维数改变。最终上界刻画了原文用于奇数阶群的零和二进膨胀装填估计的渐近局限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The literal phrase ‘for all n’ is read with the positive coordinate convention of Theorem 3 and Proposition 14. For n=1, M_1=1, since A_0={0}. Thus the literal all-positive claim is already false. The paper's description of gain for n≤5 reflects the nontrivial small examples. For n=2, D_2 consists of (a,−a) with |a|≤1, and the union allows differences with |a| a power of two or zero. The three points a=0,1,2 attain size 3. Four points a<b<c<d would require consecutive positive gaps to be powers of two and the sums of adjacent gaps powers of two, forcing the three gaps equal. Their total is then three times a power of two, which is impossible. Consequently M_2=3. Positive gains in the two-coordinate case are real, and the pinned eventual upper bound refutes even versions starting at n=2, or any fixed larger threshold. n=0 is excluded and diagonal pairs and j=0 are permitted.",
+        "correspondence": {
+          "conclusion": "Target.lean lines 15–18 asks that the real cast of P.ncard be at least (1+ε)2^(n−1). The finite upper bound in the later development makes this existential formulation equivalent to the largest-cardinality formulation. The target has the positive polarity of the source question.",
+          "correspondence": "The exact anchored clauses cover the lattice, undilated coordinate condition, all dyadic scales, both feasibility conditions, the single positive gain and cardinality inequality. Expanding the pinned Coord, InA, InD, InDyadicD and Feasible definitions yields the target's proposition. Both portal languages express the same content and distinguish its later disproof.",
+          "definitions": "Section 2 printed p. 3, paper.txt lines 119–124, supplies the integer zero-sum lattice and D_n. Section 6 printed p. 5, lines 257–267, supplies the dyadic union and feasibility condition. Target.lean lines 3–13 expand these definitions over Fin n → ℤ with the disjunction outside the separate coordinate quantifiers.",
+          "hypotheses": "n counts coordinates and takes every positive natural value. ε is one positive real for all n. A set P may vary with n. Each member is in the lattice and every ordered pair has a difference equal to an integer dyadic scalar times a permitted zero-sum vector.",
+          "reviewer": "site-review-UptmxzF5-DhHJgJwKXQAH3m1g1pwarhBOjbxC16m3aw",
+          "scope": "The reviewed proposition is the geometric packing question at the end of §9's paragraph after Conjecture 24. Earlier group-order bounds and injectivity applications motivate it. The group-order question, Conjectures 22–24, the finite-box optimization questions, and the eventual upper bound are distinct statements. Genkin proposed the question. The later Trureturing development establishes the stronger asymptotic obstruction.",
+          "source_statement": "Vadim Genkin, Unique multiset sums in finite abelian groups: odd order, gluing, and the small cases, arXiv:2612.19109v1, §9 printed p. 10, paper.txt lines 549–556. The final sentence asks whether the largest packing with P−P⊆D_n^(2) has size at least (1+ε)2^(n−1) for all n, with the positive constant ε introduced earlier in the paragraph. The frozen README.md lines 5–19 gives a faithful explicit positive proposition and its later resolution."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines a closed proposition with standard natural, integer, real, finite sum, pointwise scalar multiplication, set and ncard operations. Comparison uses the supplied pin 060fac089551160835dd585d40de3b7a4de1c0c2, GenkinDyadicPacking.lean lines 25–36 and GenkinDyadicPackingAsymptotic.lean lines 80–82, 733–752, 756–789, 792–804. The latter imports GenkinDyadicPackingCounts, specific limits and set cardinality. Its theorem statements and displayed proof logic were read as source evidence. This review is a textual mathematical correspondence assessment with compilation and kernel receipt outside the authorized scope.",
+        "domains": "n is the positive count of integer coordinates and the lattice has rank n−1. Coordinates belong to ℤ, i to Fin n, the dyadic exponent to ℕ including zero, ε to ℝ with strict positivity, P to Set (Fin n → ℤ), and its natural cardinality is coerced to ℝ. There is no ambient finite box restriction.",
+        "evidence": {
+          "audit_sha256": "ee68ae0153e6c868d39f3fc095fa7ef7c042725a020e503676ea5d5538f8b64d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92b30f8dbaeba180225fab6db65ce55dafa0700507e3c79760df63430f823b30"
+        },
+        "nonvacuity": "The zero vector and its singleton are available in every positive dimension. More substantially, the §3 baseline packing (paper.txt lines 144–147) uses {0,1} tails and a head coordinate given by the negative tail sum, giving 2^(n−1) distinct elements. Its differences have tail values in {−1,0,1} and the head's sign chooses a global D_n branch. It is therefore feasible with j=0. A positive gain requires a strictly larger cardinality, and the later finiteness theorem ensures a true maximum. The n=1 obstruction and the eventual obstruction are both substantive mathematical conclusions about feasible sets.",
+        "preparer": "site-publication-d2d08b128d4ad7fc9f7c2bfa12f888c8d4f47c17",
+        "reviewer": "site-review-UptmxzF5-DhHJgJwKXQAH3m1g1pwarhBOjbxC16m3aw",
+        "source_sha256": "d5b0581263ebfcc1c0b408c78ed599f616e9d462e23ddc6702ede4243b1167f1",
+        "target_digest": "0b9632d2c3daaa75cc4818185213dce80db17619a79e84b38abaad81e083b7a6"
+      },
+      "source": {
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "arXiv:2612.19109v1, Section 9, printed p. 10, last sentence of the paragraph after Conjecture 24. Section 6, printed p. 5, defines the dyadic difference set and states the packing condition in Lemma 13. The underlying lattice and difference set are defined in Section 2, printed p. 3.",
+        "path": "README.md",
+        "prior_credit": "Vadim Genkin posed the uniform packing gain question. The Trureturing development GenkinDyadicPackingAsymptotic disproves it and proves a strict eventual upper bound uniform over all feasible packings for each proposed gain.",
+        "revision": "d2d08b128d4ad7fc9f7c2bfa12f888c8d4f47c17",
+        "sha256": "d5b0581263ebfcc1c0b408c78ed599f616e9d462e23ddc6702ede4243b1167f1"
+      },
+      "state": "ready",
+      "target_digest": "0b9632d2c3daaa75cc4818185213dce80db17619a79e84b38abaad81e083b7a6"
     }
   }
 }
